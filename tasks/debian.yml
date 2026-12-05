@@ -1,5 +1,11 @@
 ---
 
+- name: Set fact - squid_https
+  ansible.builtin.set_fact:
+    squid_pkgs: "{{ ['squid-openssl', 'cron'] + (squid_report_pkgs | default([])) }}"
+  when:
+    - squid_https | bool
+
 - name: Debian | install squid
   ansible.builtin.apt:
     pkg: "{{ squid_pkgs }}"
